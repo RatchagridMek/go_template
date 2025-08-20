@@ -43,6 +43,7 @@ func (c *featureCache) CacheDoSomething(context context.Context, userId string) 
 func (c *featureCache) SetCacheDoSomething(context context.Context, userId string, value model.UserModel) error {
 	key := buildKey(userId)
 	valueJson, err := json.Marshal(value)
+	// hardcase because value type is safety already
 	if err != nil {
 		return err
 	}

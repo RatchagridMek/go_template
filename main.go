@@ -91,7 +91,7 @@ func router() (*gin.Engine, func()) {
 	return r, func() {
 		sqlDB, err := dbPool.DB()
 		if err != nil {
-			slog.Error("failed to get generic database object", err)
+			slog.Error("failed to get generic database object", "error", err)
 		}
 		sqlDB.Close()
 

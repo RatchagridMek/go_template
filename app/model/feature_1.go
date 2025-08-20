@@ -3,7 +3,7 @@ package model
 import "time"
 
 type DoSomethingRequest struct {
-	UserId string `json:"userId"`
+	UserId string `json:"userId" binding:"required,min=2,max=255"`
 }
 
 type UserModel struct {

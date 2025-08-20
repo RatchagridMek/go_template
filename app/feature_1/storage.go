@@ -14,20 +14,26 @@ type FeatureStorage interface {
 	FindAllUser(context context.Context) ([]model.UserDataModel, error)
 }
 
-type featureStorage struct {
-	db *gorm.DB
+type DBClient interface {
+	First(dest any, query ...any) *gorm.DB
+	Where(query any, args ...any) *gorm.DB
+	Find(dest any, conds ...any) (tx *gorm.DB)
 }
 
-func NewFeatureStorage(db *gorm.DB) FeatureStorage {
+type featureStorage struct {
+	db DBClient
+}
+
+func NewFeatureStorage(db DBClient) FeatureStorage {
 	return &featureStorage{db: db}
 }
 
 func (s *featureStorage) StorageDoSomething(context context.Context, userId string) (*model.UserDataModel, error) {
 	var userDataModel model.UserDataModel
-	result := s.db.Where("user_id = ?", userId).Find(&userDataModel)
+	result := s.db.Where("user_id = ?", userId).First(&userDataModel)
 	if result.Error != nil {
 		if errors.Is(result.Error, gorm.ErrRecordNotFound) {
-			return nil, nil
+			return &model.UserDataModel{}, nil
 		}
 		return nil, result.Error
 	}
